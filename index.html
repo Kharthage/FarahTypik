@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farah Therapik - Coaching & Art Thérapie</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c9b8a8;
+            --secondary: #8b7355;
+            --accent: #d4a574;
+            --light: #f5f1ed;
+            --dark: #2d2d2d;
+            --cream: #f9f7f4;
+            --soft-shadow: 0 10px 40px rgba(45, 45, 45, 0.08);
+            --soft-shadow-lg: 0 20px 60px rgba(45, 45, 45, 0.12);
+            --gradient: linear-gradient(135deg, #f9f7f4 0%, #f5f1ed 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* MODAL POPUP FONCTIONNEL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 45, 45, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            position: relative;
+            box-shadow: var(--soft-shadow-lg);
+            margin: 20px;
+            animation: popupAppear 0.6s ease-out;
+            border: 1px solid rgba(201, 184, 168, 0.3);
+        }
+
+        @keyframes popupAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 2rem;
+            color: #999;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: var(--secondary);
+        }
+
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .modal-form input {
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-form input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        /* HEADER & NAV */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(249, 247, 244, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 184, 168, 0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 80px;
+            padding: 120px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201, 184, 168, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite reverse;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(30px) rotate(10deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--secondary);
+            margin: 2rem 0 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 2rem auto 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: var(--gradient-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--soft-shadow);
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--soft-shadow-lg);
+        }
+
+        /* SECTIONS */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-accent);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+            animation: expandWidth 0.8s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 60px;
+            }
+        }
+
+        /* ELEMENTS FLORAUX ET BOHÈMES */
+        .floral-divider {
+            width: 100%;
+            height: 50px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23c9b8a8' fill-opacity='0.1'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .floral-element {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .floral-1 {
+            top: 10%;
+            right: 5%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .floral-2 {
+            bottom: 15%;
+            left: 3%;
+            width: 120px;
+            height: 120px;
+            background: conic-gradient(from 45deg, var(--primary), var(--accent), var(--primary));
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .floral-3 {
+            top: 20%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            transform: rotate(15deg);
+        }
+
+        .floral-4 {
+            bottom: 10%;
+            right: 8%;
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            clip-path: circle(50% at 50% 50%);
+        }
+
+        .floral-5 {
+            top: 40%;
+            right: 15%;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);
+        }
+
+        .floral-6 {
+            bottom: 30%;
+            left: 10%;
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            clip-path: ellipse(25% 40% at 50% 50%);
+            transform: rotate(45deg);
+        }
+
+        .floral-pattern {
+            background-image: radial-gradient(circle, var(--primary) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.05;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .bohème-pattern {
+            background-image:
+                radial-gradient(circle at 25% 25%, var(--accent) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, var(--primary) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.03;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .macrame-border {
+            position: relative;
+            border: 1px solid rgba(201, 184, 168, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            background: white;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .macrame-border::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 20px;
+            pointer-events: none;
+            background-image:
+                linear-gradient(45deg, transparent 48%, rgba(212, 165, 116, 0.1) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(212, 165, 116, 0.1) 50%, transparent 52%);
+            background-size: 15px 15px;
+        }
+
+        /* ABOUT */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            line-height: 1.9;
+            font-size: 1.05rem;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-feature i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 150px;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: var(--soft-shadow);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+            opacity: 0.1;
+            z-index: -1;
+            border-radius: 25px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* OFFERS */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 5px solid var(--accent);
+            position: relative;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+
+        .offer-card:hover::before {
+            left: 100%;
+        }
+
+        .offer-card.visible {
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--soft-shadow-lg);
+        }
+
+        .offer-icon {
+            font-size: 3.5rem;
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--gradient);
+            color: var(--accent);
+        }
+
+        .offer-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .offer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .offer-subtitle {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .offer-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .offer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .offer-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .offer-duration {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .reserve-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .reserve-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.4);
+        }
+
+        /* ATELIERS SECTION */
+        #ateliers {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.05), rgba(201, 184, 168, 0.05));
+            border-radius: 0;
+            margin: 0 auto;
+            max-width: 100%;
+            padding: 100px 2rem;
+        }
+
+        #ateliers .section-title {
+            color: var(--secondary);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--soft-shadow);
+            border-top: 3px solid var(--accent);
+            transition: all 0.4s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px) rotateZ(-2deg);
+        }
+
+        .testimonial.visible {
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+            top: 10px;
+            left: 10px;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--soft-shadow-lg);
+        }
+
+        .testimonial-text {
+            color: #555;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-role {
+            color: #999;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* CONTACT */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            animation: slideInUp 0.6s ease-out backwards;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--secondary);
+            letter-spacing: 0.3px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--dark);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--secondary) 0%, #6b5344 100%);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* CALENDRIER INTERACTIF */
+        #calendrier {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.05), rgba(201, 184, 168, 0.05));
+            border-radius: 0;
+            margin: 0 auto;
+            max-width: 100%;
+            padding: 100px 2rem;
+        }
+
+        .calendar-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--soft-shadow);
+            margin-top: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header button {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .calendar-header button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .calendar-day.header {
+            background: var(--primary);
+            color: white;
+            cursor: default;
+            font-weight: 600;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            cursor: default;
+            border: none;
+        }
+
+        .calendar-day.past {
+            background: #f5f5f5;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .calendar-day.available {
+            background: #f8f8f8;
+            border: 2px solid #e0e0e0;
+            color: var(--dark);
+        }
+
+        .calendar-day.available:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .calendar-day.selected {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.4);
+            transform: scale(1.05);
+        }
+
+        .calendar-day.weekend {
+            background: #fff5f5;
+            border-color: #ffebee;
+        }
+
+        .time-slots-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .time-slots-container h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: white;
+        }
+
+        .time-slot:hover {
+            border-color: var(--accent);
+            background: rgba(212, 165, 116, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .time-slot.selected {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .time-slot.unavailable {
+            background: #f5f5f5;
+            color: #ccc;
+            cursor: not-allowed;
+            border-color: #e0e0e0;
+        }
+
+        .confirmation-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .selected-slot-info {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .selected-slot-info h5 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .selected-slot-info p {
+            color: #666;
+            margin: 0.3rem 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 250px;
+            }
+
+            .calendar-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .calendar-header button {
+                width: 100%;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .floral-element {
+                display: none;
+            }
+        }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInScroll {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-100px) rotateY(20deg);
+            animation: slideLeftScroll 0.8s ease-out forwards;
+        }
+
+        @keyframes slideLeftScroll {
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg);
+            }
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(100px) rotateY(-20deg);
+            animation: slideRightScroll 0.8s ease-out forwards;
+        }
+
+        @keyframes slideRightScroll {
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg);
+            }
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8) rotateZ(-5deg);
+            animation: scaleInScroll 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes scaleInScroll {
+            to {
+                opacity: 1;
+                transform: scale(1) rotateZ(0deg);
+            }
+        }
+
+        .stagger-1 {
+            animation-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            animation-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            animation-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            animation-delay: 0.6s;
+        }
+
+        /* PARALLAX ET SCROLL EFFECTS */
+        .parallax-text {
+            position: relative;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            border-left: 4px solid var(--accent);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .offer-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        section.animate-on-scroll {
+            opacity: 0;
+            transform: translateY(100px);
+        }
+
+        section.animate-on-scroll.visible {
+            animation: fadeInScroll 1s ease-out forwards;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            letter-spacing: -0.5px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+
+        .section-title.visible {
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        /* BOUNCE EFFECT AU SCROLL */
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(50px);
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            70% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .offer-card.bounce {
+            animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* STATS SECTION */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--soft-shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- MODAL POPUP FONCTIONNEL -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>🌸 Offre Spéciale 🌸</h2>
+            <p>Rejoignez notre communauté et bénéficiez de <strong>20% de réduction</strong> sur votre première séance
+                de coaching !</p>
+            <div class="modal-form">
+                <input type="text" placeholder="Votre prénom" required>
+                <input type="email" placeholder="Votre email" required>
+                <button class="cta-button" style="width: 100%;">
+                    Profiter de l'offre ✨
+                </button>
+                <p style="font-size: 0.8rem; text-align: center; margin-top: 1rem; color: #999;">
+                    *Offre valable pour les nouvelles clientes
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo"><i class="fas fa-spa"></i> Farah Therapik</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#coaching">Coaching</a></li>
+                <li><a href="#ateliers">Ateliers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+        <div class="floral-element floral-1"></div>
+        <div class="floral-element floral-2"></div>
+        <div class="floral-element floral-3"></div>
+        <div class="floral-element floral-4"></div>
+        <div class="floral-element floral-5"></div>
+        <div class="floral-element floral-6"></div>
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <div class="hero-content">
+            <div style="font-size: 6rem; margin-bottom: 1rem;">🌸</div>
+            <h1>Farah Therapik</h1>
+            <p class="hero-subtitle">Coaching & Art thérapie</p>
+            <p class="hero-description">
+                Bienvenue dans un espace de bien-être bohème pensé pour les mères qui souhaitent s'épanouir,
+                se reconnecter à elles-mêmes et créer une vie harmonieuse en famille.
+            </p>
+            <button class="cta-button"
+                onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                Commencer votre transformation 🌸
+            </button>
+        </div>
+    </section>
+
+    <div class="floral-divider"></div>
+
+    <!-- STATS -->
+    <section style="padding: 60px 2rem; max-width: 1200px; margin: 0 auto;">
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Femmes accompagnées</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Années d'expérience</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">De satisfaction</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Ateliers créés</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="floral-element floral-1"></div>
+        <div class="floral-element floral-2"></div>
+        <div class="floral-element floral-5"></div>
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <h2 class="section-title">À propos de Farah</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Coach bien-être et art-thérapeute, je suis passionnée par l'accompagnement des mères dans leur quête
+                    d'équilibre et d'épanouissement. Avec plus de 10 ans d'expérience, j'ai aidé des centaines de femmes
+                    à retrouver leur confiance, leur créativité et leur joie de vivre.</p>
+                <p>Mon approche combine le coaching personnel, l'art-thérapie et une écoute bienveillante pour vous
+                    permettre de devenir la meilleure version de vous-même, pour vous et votre famille.</p>
+
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-heart"></i>
+                        <span>Approche bienveillante et personnalisée</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-users"></i>
+                        <span>Communauté de soutien</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-palette"></i>
+                        <span>Méthodes créatives</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <span>Accompagnement sur mesure</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">🌿</div>
+        </div>
+    </section>
+
+    <div class="floral-divider"></div>
+
+    <!-- OFFERS -->
+    <section id="coaching">
+        <div class="floral-element floral-3"></div>
+        <div class="floral-element floral-4"></div>
+        <div class="floral-element floral-6"></div>
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <h2 class="section-title">Mes Offres</h2>
+        <div class="offers-grid">
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">👩‍💼</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Coaching Individuel</h3>
+                    <p class="offer-subtitle">avec Farah 🌿</p>
+                    <p class="offer-description">Un accompagnement personnalisé pour vous reconnecter à vos envies et
+                        vos forces. Séance en présentiel ou en visio.</p>
+                    <div class="offer-meta">
+                        <span class="offer-price">80€</span>
+                        <span class="offer-duration">1h</span>
+                    </div>
+                    <a href="#calendrier" class="reserve-btn">Réserver →</a>
+                </div>
+            </div>
+
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">💛</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Séance d'Écoute</h3>
+                    <p class="offer-subtitle">Moment bienveillant</p>
+                    <p class="offer-description">Un moment d'écoute bienveillant pour vous sentir entendue et soutenue.
+                    </p>
+                    <div class="offer-meta">
+                        <span class="offer-price">60€</span>
+                        <span class="offer-duration">45min</span>
+                    </div>
+                    <a href="https://www.instagram.com/farah_therapik/" target="_blank" class="reserve-btn">Réserver
+                        →</a>
+                </div>
+            </div>
+
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">✨</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Échange Découverte</h3>
+                    <p class="offer-subtitle">🎁 Gratuit</p>
+                    <p class="offer-description">Cet échange nous permettra de faire connaissance et de déterminer
+                        comment je peux t'aider. Pendant cette session, nous discuterons de tes besoins et de tes
+                        attentes.</p>
+                    <div class="offer-meta">
+                        <span class="offer-price">Gratuit</span>
+                        <span class="offer-duration">30min</span>
+                    </div>
+                    <a href="https://www.instagram.com/farah_therapik/" target="_blank" class="reserve-btn">Réserver
+                        →</a>
+                </div>
+            </div>
+
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">🌸</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Programme 2 Mois</h3>
+                    <p class="offer-subtitle">Équilibre & Épanouissement</p>
+                    <p class="offer-description">Un parcours complet pour transformer votre vie et celle de votre
+                        famille. Inclut 8 séances et accès à la communauté.</p>
+                    <div class="offer-meta">
+                        <span class="offer-price">450€</span>
+                        <span class="offer-duration">8 séances</span>
+                    </div>
+                    <a href="https://www.instagram.com/farah_therapik/" target="_blank" class="reserve-btn">Réserver
+                        →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATELIERS -->
+    <section id="ateliers">
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <h2 class="section-title">Ateliers & Événements</h2>
+        <div class="offers-grid">
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">🎭</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Coaching Théâtral</h3>
+                    <p class="offer-subtitle">Octobre 2025</p>
+                    <p class="offer-description">Explorez votre créativité et libérez votre confiance à travers le jeu
+                        théâtral. Un atelier unique pour développer votre présence, votre expression personnelle et
+                        votre capacité à communiquer vos émotions authentiquement.</p>
+                    <div class="offer-meta">
+                        <span class="offer-price">120€</span>
+                        <span class="offer-duration">3 sessions</span>
+                    </div>
+                    <a href="https://www.instagram.com/farah_therapik/" target="_blank" class="reserve-btn">S'inscrire
+                        →</a>
+                </div>
+            </div>
+
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">🌙</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Retraite Bien-Être</h3>
+                    <p class="offer-subtitle">13-14 Décembre 2025</p>
+                    <p class="offer-description">Un week-end de transformation au cœur de la nature. Yoga, art-thérapie,
+                        méditation et partage en communauté avec d'autres mères qui cherchent l'équilibre. Un moment
+                        précieux pour vous reconnecter à vous-même.</p>
+                    <div class="offer-meta">
+                        <span class="offer-price">350€</span>
+                        <span class="offer-duration">2 jours/1 nuit</span>
+                    </div>
+                    <a href="https://www.instagram.com/farah_therapik/" target="_blank" class="reserve-btn">Réserver ma
+                        place →</a>
+                </div>
+            </div>
+
+            <div class="offer-card macrame-border">
+                <div class="offer-icon">👥</div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Communauté Therapik.Lab</h3>
+                    <p class="offer-subtitle">Rejoignez-nous</p>
+                    <p class="offer-description">Accès à une communauté de mères bienveillantes, ressources exclusives,
+                        webinaires inspirants et groupe d'entraide. Un espace sécurisé pour partager vos expériences et
+                        grandir ensemble.</p>
+                    <div class="offer-meta">
+                        <span class="offer-price">25€/mois</span>
+                        <span class="offer-duration">Accès continu</span>
+                    </div>
+                    <a href="https://linktr.ee/TherapikLab" target="_blank" class="reserve-btn">En savoir plus →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="floral-divider"></div>
+
+    <!-- TESTIMONIALS -->
+    <section>
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <h2 class="section-title">Témoignages</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial macrame-border">
+                <p class="testimonial-text">Farah m'a permis de retrouver confiance en moi en tant que mère. Son
+                    approche est douce et vraiment efficace. J'ai découvert des ressources en moi que je ne soupçonnais
+                    pas.</p>
+                <div class="testimonial-author">Sophie M.</div>
+                <div class="testimonial-role">Mère de 2 enfants</div>
+            </div>
+
+            <div class="testimonial macrame-border">
+                <p class="testimonial-text">Les séances de coaching ont transformé ma relation avec mon enfant. Je
+                    recommande vivement ! Farah a une écoute exceptionnelle et des conseils précieux.</p>
+                <div class="testimonial-author">Claire B.</div>
+                <div class="testimonial-role">Mère de 1 enfant</div>
+            </div>
+
+            <div class="testimonial macrame-border">
+                <p class="testimonial-text">Un moment précieux pour moi. Farah m'a aidée à trouver mon équilibre
+                    personnel et familial. La communauté Therapik.Lab est un vrai soutien au quotidien.</p>
+                <div class="testimonial-author">Marie L.</div>
+                <div class="testimonial-role">Mère de 3 enfants</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="floral-element floral-1"></div>
+        <div class="floral-element floral-2"></div>
+        <div class="floral-element floral-5"></div>
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <h2 class="section-title">Contactez-moi</h2>
+        <div class="contact-container">
+            <div class="form-group">
+                <label for="name">Votre nom</label>
+                <input type="text" id="name" placeholder="Votre nom" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Votre email</label>
+                <input type="email" id="email" placeholder="votre@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Votre message</label>
+                <textarea id="message" placeholder="Dites-moi comment je peux vous aider..." required></textarea>
+            </div>
+            <button class="cta-button" style="width: 100%; padding: 1.5rem;">
+                Envoyer mon message 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- CALENDRIER INTERACTIF -->
+    <section id="calendrier">
+        <div class="floral-pattern"></div>
+        <div class="bohème-pattern"></div>
+        <h2 class="section-title">Réservez votre séance</h2>
+        <div class="calendar-container macrame-border">
+            <div class="calendar-header">
+                <button onclick="previousMonth()">← Mois précédent</button>
+                <h3 id="monthYear" style="color: var(--secondary); font-family: 'Playfair Display', serif;"></h3>
+                <button onclick="nextMonth()">Mois suivant →</button>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="time-slots-container" id="timeSlotContainer">
+                <h4>Choisissez un créneau horaire</h4>
+                <div class="time-slots" id="timeSlots"></div>
+            </div>
+
+            <div class="confirmation-section" id="confirmationSection">
+                <div class="selected-slot-info" id="selectedDateTime"></div>
+                <button class="cta-button" id="confirmBtn" style="width: 100%;">
+                    Confirmer la réservation 💌
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Farah Therapik</h3>
+                <p>Coaching bien-être et art-thérapie pour les mères en quête d'épanouissement. Ensemble, créons
+                    l'équilibre qui vous ressemble.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#coaching">Coaching</a></li>
+                    <li><a href="#ateliers">Ateliers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Me Suivre</h3>
+                <p>Conseils et inspirations quotidiens sur les réseaux</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/farah_therapik/" target="_blank" class="social-icon"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://linktr.ee/TherapikLab" target="_blank" class="social-icon"><i
+                            class="fas fa-link"></i></a>
+                    <a href="mailto:contact@farahtherapik.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Farah Therapik. Tous droits réservés. 💛</p>
+        </div>
+    </footer>
+
+    <script>
+        // GESTION SIMPLE ET FONCTIONNELLE DU POPUP
+        const modal = document.getElementById('contactModal');
+        const closeBtn = document.querySelector('.close-btn');
+
+        // Afficher le popup après 2 secondes
+        setTimeout(() => {
+            modal.classList.add('show');
+        }, 6000);
+
+        // Fermer le popup
+        closeBtn.onclick = () => {
+            modal.classList.remove('show');
+        };
+
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                modal.classList.remove('show');
+            }
+        };
+
+        // GESTION DU CALENDRIER INTERACTIF
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            document.getElementById('monthYear').textContent =
+                currentDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const grid = document.getElementById('calendarGrid');
+
+            grid.innerHTML = '';
+
+            const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+            days.forEach(day => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day header';
+                dayEl.textContent = day;
+                grid.appendChild(dayEl);
+            });
+
+            const adjustedFirstDay = firstDay === 0 ? 6 : firstDay - 1;
+            for (let i = 0; i < adjustedFirstDay; i++) {
+                const emptyEl = document.createElement('div');
+                emptyEl.className = 'calendar-day empty';
+                grid.appendChild(emptyEl);
+            }
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day available';
+                dayEl.textContent = i;
+
+                const date = new Date(year, month, i);
+                date.setHours(0, 0, 0, 0);
+
+                if (date < today) {
+                    dayEl.className = 'calendar-day past';
+                    dayEl.style.cursor = 'not-allowed';
+                }
+                else if (date.getDay() === 0 || date.getDay() === 6) {
+                    dayEl.classList.add('weekend');
+                    dayEl.onclick = () => selectDate(date, dayEl);
+                }
+                else {
+                    dayEl.onclick = () => selectDate(date, dayEl);
+                }
+
+                if (selectedDate && date.getTime() === selectedDate.getTime()) {
+                    dayEl.classList.add('selected');
+                }
+
+                grid.appendChild(dayEl);
+            }
+
+            document.getElementById('timeSlotContainer').style.display = 'none';
+            document.getElementById('confirmationSection').style.display = 'none';
+        }
+
+        function selectDate(date, element) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (date < today) return;
+
+            selectedDate = date;
+            selectedTime = null;
+
+            document.querySelectorAll('.calendar-day').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+
+            renderTimeSlots();
+            document.getElementById('timeSlotContainer').style.display = 'block';
+            document.getElementById('confirmationSection').style.display = 'none';
+        }
+
+        function renderTimeSlots() {
+            const slots = [
+                { time: '09:00', available: true },
+                { time: '10:00', available: true },
+                { time: '11:00', available: false },
+                { time: '14:00', available: true },
+                { time: '15:00', available: true },
+                { time: '16:00', available: true },
+                { time: '17:00', available: true }
+            ];
+
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+
+            slots.forEach(slot => {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = slot.available ? 'time-slot' : 'time-slot unavailable';
+                timeSlot.textContent = slot.time;
+
+                if (slot.available) {
+                    timeSlot.onclick = () => selectTime(slot.time, timeSlot);
+                }
+
+                container.appendChild(timeSlot);
+            });
+        }
+
+        function selectTime(time, element) {
+            selectedTime = time;
+
+            document.querySelectorAll('.time-slot').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+
+            updateConfirmationDisplay();
+            document.getElementById('confirmationSection').style.display = 'block';
+        }
+
+        function updateConfirmationDisplay() {
+            const dateStr = selectedDate.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            document.getElementById('selectedDateTime').innerHTML = `
+                <h5>Réservation sélectionnée</h5>
+                <p><strong>Date:</strong> ${dateStr}</p>
+                <p><strong>Heure:</strong> ${selectedTime}</p>
+                <p><strong>Durée:</strong> 1 heure</p>
+            `;
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function confirmReservation() {
+            if (selectedDate && selectedTime) {
+                const dateStr = selectedDate.toLocaleDateString('fr-FR');
+                alert(`Réservation confirmée pour le ${dateStr} à ${selectedTime} !\n\nVous allez être redirigé vers Instagram pour finaliser votre réservation.`);
+                window.location.href = 'https://www.instagram.com/farah_therapik/';
+            } else {
+                alert('Veuillez sélectionner une date et un créneau horaire.');
+            }
+        }
+
+        // SCROLL ANIMATIONS AVANCÉES
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    const cards = entry.target.querySelectorAll('.offer-card, .testimonial');
+                    cards.forEach((card, cardIndex) => {
+                        card.style.animationDelay = (cardIndex * 0.15) + 's';
+                        card.classList.add('visible');
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialiser le calendrier
+            renderCalendar();
+            document.getElementById('confirmBtn').addEventListener('click', confirmReservation);
+
+            const sections = document.querySelectorAll('section');
+            const titles = document.querySelectorAll('.section-title');
+            const cards = document.querySelectorAll('.offer-card, .testimonial');
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            titles.forEach(title => {
+                observer.observe(title);
+            });
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+
+            // Smooth scrolling pour la navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
